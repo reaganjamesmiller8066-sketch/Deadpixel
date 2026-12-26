@@ -1,0 +1,17 @@
+{
+  "games": [
+    {
+      "slug": "my-browser-game",
+      "title": "My Browser Game",
+      "category": "arcade",
+      "developer": "Your studio",
+      "kind": "html5",
+      "package": "my-browser-game.zip",
+      "icon": "my-browser-game.png",
+      "short": "A quick browser arcade game.",
+      "description": "A browser arcade game with short rounds.",
+      "tags": ["arcade"],
+      "controls": "Use the arrow keys."
+    }
+  ]
+}

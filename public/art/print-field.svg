@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100">
+  <defs>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#2336e8"/></pattern>
+    <linearGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+    <mask id="mask"><rect width="1600" height="1100" fill="url(#fade)"/></mask>
+  </defs>
+  <g fill="none" stroke="#3143d8" stroke-width="1.2" opacity=".27">
+    <ellipse cx="85" cy="385" rx="390" ry="210" transform="rotate(-27 85 385)"/>
+    <ellipse cx="85" cy="385" rx="420" ry="240" transform="rotate(-27 85 385)"/>
+    <ellipse cx="85" cy="385" rx="450" ry="270" transform="rotate(-27 85 385)"/>
+    <path d="M0 110 390 630M0 235 335 590M1600 570 1220 1100M1600 710 1280 1100"/>
+    <ellipse cx="1540" cy="830" rx="350" ry="190" transform="rotate(32 1540 830)"/>
+    <ellipse cx="1540" cy="830" rx="385" ry="220" transform="rotate(32 1540 830)"/>
+  </g>
+  <path d="M0 620h135v190H0z M1505 140h95v160h-95z" fill="url(#dots)" opacity=".28"/>
+</svg>

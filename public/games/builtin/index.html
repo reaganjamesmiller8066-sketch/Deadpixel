@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <title>DEADPIXEL Studio Game</title>
+  <link rel="stylesheet" href="./game.css">
+</head>
+<body>
+  <main id="game">
+    <header><span class="mark">◈ DEADPIXEL STUDIO</span><strong id="title"></strong><span id="stat" aria-live="polite">READY</span></header>
+    <div id="stage"><canvas id="canvas" width="800" height="440" tabindex="0" aria-label="Game playing field"></canvas>
+      <div id="overlay"><div class="panel"><small>DEADPIXEL / GAME SYSTEM</small><h1 id="message"></h1><p id="help"></p><button id="start" disabled>Start game →</button></div></div>
+      <form id="cipher" hidden><small>NUMBER CIPHER</small><h2 id="question"></h2><input id="answer" inputmode="numeric" type="number" required aria-label="Your answer"><button>Submit answer →</button><p id="progress"></p></form>
+    </div>
+    <footer><span id="hint"></span><div id="touch"></div><button id="restart" type="button">Restart</button></footer>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>

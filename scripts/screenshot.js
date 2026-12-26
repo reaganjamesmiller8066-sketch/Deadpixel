@@ -1,0 +1,18 @@
+import { chromium } from '@playwright/test';
+const browser=await chromium.launch({headless:true});
+const page=await browser.newPage({viewport:{width:1440,height:1000},deviceScaleFactor:1});
+page.on('pageerror',e=>console.log('PAGE ERROR',e.message));
+page.on('console',m=>{if(m.type()==='error')console.log('CONSOLE',m.text());});
+await page.goto('http://127.0.0.1:3000',{waitUntil:'networkidle'});
+await page.screenshot({path:'work/home.png',fullPage:false});
+console.log('Title:',await page.title(),'Heading:',await page.locator('h1').first().textContent());
+await page.getByRole('link',{name:'Play game',exact:true}).click();
+await page.waitForTimeout(1200);
+console.log('Frames:',page.frames().map(f=>f.url()));
+await page.screenshot({path:'work/player.png',fullPage:false});
+await page.frameLocator('iframe').getByRole('button',{name:'Start game'}).click();
+await page.getByRole('button',{name:'Fullscreen game'}).click();
+await page.waitForFunction(()=>!!document.fullscreenElement,{},{timeout:5000});
+console.log('Fullscreen:',await page.evaluate(()=>!!document.fullscreenElement));
+await page.evaluate(()=>document.exitFullscreen());
+await browser.close();
