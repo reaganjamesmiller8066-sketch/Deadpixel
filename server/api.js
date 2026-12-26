@@ -38,7 +38,10 @@ api.get('/config',(req,res)=>res.json({
   mode:config.mode,gameOrigin:config.gameOrigin,
   firebase:config.mode==='firebase'?{
     apiKey:process.env.FIREBASE_WEB_API_KEY,authDomain:process.env.FIREBASE_AUTH_DOMAIN,
-    projectId:config.projectId,appId:process.env.FIREBASE_WEB_APP_ID
+    projectId:config.projectId,appId:process.env.FIREBASE_WEB_APP_ID,
+    storageBucket:process.env.FIREBASE_WEB_STORAGE_BUCKET,
+    messagingSenderId:process.env.FIREBASE_WEB_MESSAGING_SENDER_ID,
+    measurementId:process.env.FIREBASE_WEB_MEASUREMENT_ID
   }:null,
   externalHosts:config.externalHosts
 }));

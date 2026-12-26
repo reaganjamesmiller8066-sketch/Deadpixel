@@ -1,7 +1,12 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, signOut, reload } from 'firebase/auth';
 export function initFirebase(config) {
-  const auth=getAuth(initializeApp(config));
+  const app=initializeApp(config),auth=getAuth(app);
+  if(config.measurementId){
+    import('firebase/analytics').then(async({isSupported,getAnalytics})=>{
+      if(await isSupported())getAnalytics(app);
+    }).catch(()=>{});
+  }
   return {
     ready:()=>new Promise(resolve=>{const off=onAuthStateChanged(auth,()=>{off();resolve();});}),
     token:()=>auth.currentUser?.getIdToken()||null,
